@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071b35">
+<title>JUNX BADAK V5.01</title>
+<style>
+:root{--navy:#071b35;--blue:#0879dc;--sky:#20b8ef;--purple:#6c42dc;--white:#f8fbff;--muted:#9db4ce;--green:#19c37d;--red:#ff5263}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--white);font-family:Roboto,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%,#4b080e 0,#1a080a 38%,#050505 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#9bdfff 1px,transparent 1px);background-size:23px 23px}
+.app{width:min(100%,470px);min-height:100vh;margin:auto;padding:20px 17px 100px;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 22px}.brand{display:flex;gap:11px;align-items:center}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#ff3345,#8e0010);display:grid;place-items:center;font-weight:1000;font-size:17px;box-shadow:0 8px 25px #007edb55}.brand b{display:block;font-size:16px;letter-spacing:.7px}.brand small{color:#a9c5df;font-size:10px;letter-spacing:1.8px}.avatar{width:38px;height:38px;border-radius:50%;background:#351015;border:1px solid #8e1b28;display:grid;place-items:center}
+.panel{background:linear-gradient(150deg,#f9fcff,#e8f4ff);color:#17324e;border-radius:23px;padding:20px;box-shadow:0 16px 38px #00152c66;margin-bottom:16px}
+.hero{background:linear-gradient(125deg,#e11b2d,#85000b 62%,#260006);color:white;overflow:hidden;position:relative;padding:22px}.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-60px;top:-70px;background:#ffffff12}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#b9eaff}.hero h1{font-size:24px;line-height:1.12;margin:9px 0 7px}.hero p{font-size:12px;line-height:1.6;color:#d8efff;margin:0;max-width:260px}
+.profile{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}.profile div{background:#ffffff18;border:1px solid #ffffff24;padding:10px 12px;border-radius:13px}.profile small{display:block;color:#c9e9ff;font-size:10px;margin-bottom:5px}.profile strong{font-size:12px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 3px 12px}.section-title b{font-size:14px}.section-title span{font-size:10px;color:#9ab5d1}
+label{font-size:11px;font-weight:800;color:#36516d;display:block;margin:0 0 7px}input,select{width:100%;height:47px;border:1px solid #d5e5f2;border-radius:12px;background:#f5faff;color:#183653;padding:0 13px;font-size:13px;outline:none;margin-bottom:14px}input:focus,select:focus{border-color:#1388e9;box-shadow:0 0 0 3px #168ce51c}
+.primary{border:0;width:100%;height:49px;border-radius:13px;color:white;font-weight:900;letter-spacing:.6px;background:linear-gradient(100deg,#ef233c,#8f0010);box-shadow:0 8px 18px #1b75cb40;cursor:pointer}.primary:disabled{opacity:.6;cursor:wait}
+.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f2f8ff;border:1px solid #dceaf6;border-radius:15px;padding:13px}.stat small{display:block;color:#6d849a;font-size:10px;margin-bottom:7px}.stat strong{font-size:14px;color:#173957}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 0 4px #19c37d20}.queue{font-size:22px!important}
+.note{color:#8198ae;font-size:10px;line-height:1.6;margin:12px 2px 0}.result{display:none;margin-top:13px;padding:13px;border-radius:13px;font-size:12px;line-height:1.5}.result.ok{display:block;background:#e7fff4;color:#087a4b;border:1px solid #b7f0d5}.result.wait{display:block;background:#eaf5ff;color:#145a91;border:1px solid #c8e5ff}.result.bad{display:block;background:#fff0f1;color:#b32d40;border:1px solid #ffd1d6}
+.bottom{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,470px);padding:12px 22px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;background:#090909ed;backdrop-filter:blur(14px);border-top:1px solid #64101a}.navitem{font-size:10px;color:#88a8c7;text-align:center}.navitem b{display:block;font-size:18px;margin-bottom:4px;color:#b8dfff}.navitem.active{color:white}.navitem.active b{color:#ff3345}
+.login-cover{position:fixed;z-index:10;inset:0;background:linear-gradient(150deg,#04152bfa,#0a3560f5);display:grid;place-items:center;padding:20px}.login-box{width:min(100%,390px);border-radius:25px;padding:25px;background:linear-gradient(150deg,#f9fcff,#e7f3ff);color:#163652;box-shadow:0 24px 80px #0008}.login-logo{width:58px;height:58px;border-radius:18px;background:linear-gradient(145deg,#ff3345,#8e0010);display:grid;place-items:center;color:white;font-size:20px;font-weight:1000;margin:0 auto 14px}.login-box h2{text-align:center;font-size:20px;margin:0 0 5px}.login-box .sub{text-align:center;color:#6e879f;font-size:11px;margin:0 0 22px}.login-box .hint{font-size:10px;color:#8196aa;text-align:center;line-height:1.5;margin-top:12px}
+
+.door-cover{position:fixed;z-index:20;inset:0;background:radial-gradient(ellipse at 50% 40%,#3d080e,#050505 76%);display:grid;place-items:center;padding:22px;overflow:hidden}
+.door-button{border:0;background:none;color:white;width:min(100%,390px);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:23px}
+.door-frame{display:block;width:min(78vw,310px);height:min(66vh,510px);padding:12px;border:7px solid #68101a;border-radius:9px;background:linear-gradient(90deg,#101c2a,#435365 15%,#101b29 28%,#33475a 50%,#101b29 72%,#415366 88%,#101c2a);box-shadow:0 0 0 3px #070d15,0 22px 65px #000b,inset 0 0 22px #000}
+.door{height:100%;width:100%;display:block;position:relative;border:5px ridge #9b2632;border-radius:4px;background:linear-gradient(90deg,#172536,#344457 14%,#1c2c3d 30%,#3b4a5b 50%,#1c2b3c 70%,#354456 87%,#172536);box-shadow:inset 0 0 30px #000b;transition:transform .9s ease;transform-origin:left center}
+.door-panel{position:absolute;left:12%;width:76%;border:5px double #8f2732;box-shadow:inset 0 0 16px #0009,0 0 4px #000}.top-panel{top:9%;height:38%}.bottom-panel{bottom:8%;height:35%}
+.door-handle{position:absolute;right:11%;top:49%;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff1b8,#9a7840 55%,#392b19)}
+.door-sign{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:66%;padding:12px 5px;background:linear-gradient(120deg,#26070a,#9d1826,#2b070b);border:3px double #e0c58c;color:#fff0c8;text-align:center;font-family:Georgia,serif;font-size:19px;line-height:1.12;text-shadow:0 2px 3px #24170c;box-shadow:0 6px 12px #0009}
+.door-sign b{font-size:24px;letter-spacing:2px}
+.tap-text{font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:900;color:#ffe3e6;text-shadow:0 2px 10px #e11b2d;animation:pulseTap 1.5s infinite}
+.door-cover.opening .door{transform:perspective(900px) rotateY(-68deg)}
+.door-cover.opening .door-sign{opacity:0;transition:opacity .35s}
+@keyframes pulseTap{50%{opacity:.48;transform:translateY(3px)}}
+
+@media(min-width:700px){.app{padding-top:34px}.panel{padding:24px}.hero h1{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">JB</div><div><b>JUNX BADAK V5.01</b><small>CONTROL CENTER</small></div></div><div class="avatar">✦</div></header>
+<section class="panel hero"><div class="eyebrow">WELCOME BACK</div><h1>JUNX BADAK<br>V5.01 NEO</h1><p>Panel kontrol layanan dengan tampilan ringkas dan mudah digunakan.</p><div class="profile"><div><small>ID PROFIL</small><strong id="profileId">Belum masuk</strong></div><div><small>ROLE</small><strong id="profileRole">Guest</strong></div></div></section>
+<div class="section-title"><b>WA BADAK V5.01 NEO</b><span>ACTIVATION PANEL</span></div>
+<section class="panel">
+<p class="note" style="margin:0 0 14px;padding:11px 12px;border-radius:11px;background:#eaf8f1;color:#16734e;border:1px solid #c9eedc;font-size:11px">Layanan ini tidak melakukan crash, bug, atau tindakan yang merugikan pengguna WhatsApp.</p>
+<label for="wa">MASUKAN NO WA</label><input id="wa" type="tel" inputmode="tel" placeholder="Contoh: 628xxxxxxxxxx">
+<label for="version">PILIH OPSI</label><select id="version"><option value="">Pilih versi layanan</option><option>V5.01 OCTHYLUS [ Recomend ]</option><option>V3.08 Pthrodyctl [ Standar ]</option><option>V1.09 Etchosymplus [ Basic ]</option></select>
+<button class="primary" id="activate">AKTIVASI SEKARANG</button><div id="result" class="result"></div>
+<p class="note"></p>
+</section>
+<div class="section-title"><b>SERVER INFORMATION</b><span>LIVE PANEL</span></div>
+<section class="panel"><div class="status-grid"><div class="stat"><small>ANTRIAN</small><strong class="queue" id="queue">00</strong></div><div class="stat"><small>STATUS SERVER</small><strong><i class="dot" id="dot"></i><span id="server">ON</span></strong></div><div class="stat"><small>SERVER BUKA</small><strong>03.00</strong></div><div class="stat"><small>SERVER TUTUP</small><strong>12.00</strong></div></div></section>
+</div>
+<nav class="bottom"><div class="navitem active"><b>⌂</b>Home</div><div class="navitem"><b>◉</b>Aktivasi</div><div class="navitem"><b>▤</b>Status</div><div class="navitem"><b>☻</b>Profil</div></nav>
+<div class="door-cover" id="doorCover">
+ <button class="door-button" id="openDoor" aria-label="Ketuk untuk membuka pintu">
+  <span class="door-frame"><span class="door"><span class="door-panel top-panel"></span><span class="door-panel bottom-panel"></span><span class="door-handle"></span><span class="door-sign">Welcome To<br><b>JUNX</b></span></span></span>
+  <span class="tap-text">Ketuk Untuk Membuka</span>
+ </button>
+</div>
+<div class="login-cover" id="login">
+ <div class="login-box"><div class="login-logo">JB</div><h2>Welcome To JUNX</h2><p class="sub">Log in disini</p>
+ <form id="loginForm"><label for="loginId">ID PROFIL</label><input id="loginId" autocomplete="username" placeholder="Masukan ID Profil" required><label for="pin">PIN (6 DIGIT)</label><input id="pin" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="current-password" placeholder="••••••" required><button class="primary" type="submit">MASUK SEKARANG</button></form>
+ <p class="hint">Masukkan ID Profil dan PIN pribadi. Jangan bagikan kredensial kepada siapa pun.</p><div id="loginError" class="result bad"></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let profile=null;
+$('openDoor').addEventListener('click',()=>{
+ $('doorCover').classList.add('opening');
+ setTimeout(()=>{ $('doorCover').style.display='none'; $('login').style.display='grid'; },850);
+});
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault(); $('loginError').style.display='none';
+ const id=$('loginId').value.replace(/\s+/g,'').trim(), pin=$('pin').value.replace(/\s+/g,'').trim();
+ if(!/^\d{6}$/.test(pin)){ $('loginError').textContent='PIN harus terdiri dari 6 digit.'; $('loginError').style.display='block'; return; }
+ // Demo login: kredensial tertanam di browser, sehingga tidak cocok untuk keamanan produksi.
+ const accounts = {
+  '1103181501': { pin: '201411', role: 'Owner' },
+  '2026201403': { pin: '180906', role: 'Members' },
+  '2006200911': { pin: '111518', role: 'Premium' }
+ };
+ const account = accounts[id];
+ if (!account || account.pin !== pin) {
+  $('loginError').textContent='ID Profil atau PIN tidak sesuai. Periksa kembali data pribadi kamu.';
+  $('loginError').style.display='block';
+  return;
+ }
+ profile={role:account.role,maskedId:id.slice(0,3)+'••••••'};
+ $('profileId').textContent=profile.maskedId;
+ $('profileRole').textContent=account.role;
+ $('login').style.display='none';
+});
+$('activate').addEventListener('click',()=>{
+ const wa=$('wa').value.trim(), version=$('version').value, out=$('result');
+ out.className='result wait';out.textContent='Loading… Tunggu sebentar.';$('activate').disabled=true;
+ if(!wa||!version){out.className='result bad';out.textContent='Lengkapi nomor WA dan pilih opsi terlebih dahulu.';$('activate').disabled=false;return;}
+ let seconds=Math.floor(Math.random()*6);
+ setTimeout(()=>{out.className='result ok';out.textContent='Succes! Permintaan aktivasi berhasil diproses.';$('activate').disabled=false;},seconds*1000);
+});
+</script>
+</body></html>
